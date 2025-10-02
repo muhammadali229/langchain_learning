@@ -28,8 +28,8 @@ Musk's political activities, views, and statements have made him a polarizing fi
 
     # Create a PromptTemplate object, which will format {info} into the template
     summary_prompt_template = PromptTemplate(
-        input_variables=["info"],   # The variable that will be replaced in the template
-        template=summary_template_input
+        input_variables=["info"],  # The variable that will be replaced in the template
+        template=summary_template_input,
     )
 
     # Initialize the ChatGPT model from OpenAI
@@ -46,7 +46,6 @@ Musk's political activities, views, and statements have made him a polarizing fi
     # Print the generated summary and facts
     print(response.content)
 
-    
 
 if __name__ == "__main__":
     main()

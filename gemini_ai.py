@@ -1,7 +1,10 @@
 # Import dependencies
-from dotenv import load_dotenv                          # For loading API keys from .env
-from langchain_core.prompts import PromptTemplate       # For structured prompts
-from langchain_google_genai import ChatGoogleGenerativeAI  # Gemini integration in LangChain
+from dotenv import load_dotenv  # For loading API keys from .env
+from langchain_core.prompts import PromptTemplate  # For structured prompts
+from langchain_google_genai import (
+    ChatGoogleGenerativeAI,
+)  # Gemini integration in LangChain
+
 # import google.generativeai as genai
 # import os
 # Load environment variables from a .env file
@@ -14,6 +17,7 @@ load_dotenv(override=True)
 # List all available models for your account
 # for model in genai.list_models():
 #     print(model.name, "→", model.supported_generation_methods)
+
 
 def main():
     # Input text (biography of Elon Musk)
@@ -38,8 +42,7 @@ Musk's political activities, views, and statements have made him a polarizing fi
 
     # Create a PromptTemplate with one variable {info}
     summary_prompt_template = PromptTemplate(
-        input_variables=["info"],
-        template=summary_template_input
+        input_variables=["info"], template=summary_template_input
     )
 
     # Initialize Gemini model
@@ -55,6 +58,7 @@ Musk's political activities, views, and statements have made him a polarizing fi
 
     # Print the model’s output
     print(response.content)
+
 
 if __name__ == "__main__":
     main()
